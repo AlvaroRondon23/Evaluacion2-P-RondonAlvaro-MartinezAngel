@@ -1,0 +1,18 @@
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+
+class InstructorSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+{
+    \App\Models\Instructor::create(['nombre' => 'Carlos Trainer']);
+    \App\Models\Instructor::create(['nombre' => 'Maria Fitness']);
+}
+}

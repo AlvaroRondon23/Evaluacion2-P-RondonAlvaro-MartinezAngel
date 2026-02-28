@@ -28,17 +28,26 @@
 
                         <div class="mb-3">
                             <label class="form-label">Nombre de la Rutina</label>
-                            <input type="text" name="nombre_rutina" class="form-control" placeholder="Ej: Cardio Intenso" required>
+                            <input type="text" name="nombre_rutina" value="{{ old('nombre_rutina') }}" class="form-control" placeholder="Ej: Cardio Intenso" required>
+                            @error('nombre_rutina')
+                                <div class="text-danger mt-1">{{ $message }}</div>
+                            @enderror
                         </div>
 
                         <div class="mb-3">
                             <label class="form-label">Días por semana</label>
-                            <input type="number" name="dias_semana" class="form-control" placeholder="1-7" min="1" max="7" required>
+                            <input type="number" name="dias_semana" value="{{ old('dias_semana') }}" class="form-control" placeholder="1-7" min="1" max="7" required>
+                            @error('dias_semana')
+                                <div class="text-danger mt-1">{{ $message }}</div>
+                            @enderror
                         </div>
 
                         <div class="mb-3">
                             <label class="form-label">Objetivo</label>
-                            <input type="text" name="objetivo" class="form-control" placeholder="Ej: Pérdida de peso" required>
+                            <input type="text" name="objetivo" value="{{ old('objetivo') }}" class="form-control" placeholder="Ej: Pérdida de peso" required>
+                            @error('objetivo')
+                                <div class="text-danger mt-1">{{ $message }}</div>
+                            @enderror
                         </div>
 
                         <div class="d-grid gap-2">
@@ -46,6 +55,16 @@
                             <a href="{{ route('rutinas.index') }}" class="btn btn-secondary">Cancelar</a>
                         </div>
                     </form>
+
+                    @if ($errors->any())
+                        <div class="alert alert-danger mt-4">
+                            <ul class="mb-0">
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
 
                 </div>
             </div>

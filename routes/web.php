@@ -1,12 +1,8 @@
 <?php
 
+use App\Http\Controllers\RutinaController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
-
-
-use App\Http\Controllers\RutinaController;
-
 Route::resource('rutinas', RutinaController::class);
+
+Route::get('/', [RutinaController::class, 'index']);
